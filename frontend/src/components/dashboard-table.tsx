@@ -14,8 +14,8 @@ function DashboardTable({data}:any) {
             <TableCaption>All current groups</TableCaption>
             <TableHeader>
             <TableRow>
-                <TableHead className="w-[100px]">Group</TableHead>
-                <TableHead className="text-right">Balance</TableHead>
+                <TableHead className="font-bold w-[100px]">Group</TableHead>
+                <TableHead className="font-bold text-right">Balance</TableHead>
             </TableRow>
             </TableHeader>
             <TableBody>
