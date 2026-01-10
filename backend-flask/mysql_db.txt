@@ -1,0 +1,70 @@
+CREATE DATABASE dbs_db;
+USE dbs_db;
+
+-- table 1: User account
+CREATE TABLE user_table (
+	user_id INT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    passwordHash VARCHAR(100) NOT NULL, -- for login
+    created_datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_datetime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- test data 1: Test Users
+INSERT INTO user_table (user_id, email, passwordHash) VALUES
+(1, 'user1@gmail.com', 'password123'),
+(2, 'user2@gmail.com', 'password123');
+
+-- table 2: group_member account
+CREATE TABLE group_member (
+	group_id INT NOT NULL,
+	user_id INT NOT NULL,
+	individual_amount FLOAT NOT NULL,
+    created_datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_datetime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (group_id) REFERENCES group_table(group_id),
+    FOREIGN KEY (user_id) REFERENCES user_table(user_id)
+);
+
+-- test data 2: Test Group Members
+INSERT INTO group_member (group_id, user_id, individual_amount) VALUES
+(1, 1, 20),
+(1, 2, 30);
+
+-- table 3: group_table
+CREATE TABLE group_table (
+	createBy INT,
+	group_id INT PRIMARY KEY AUTO_INCREMENT,
+	groupName VARCHAR(256),
+	totalExpenses FLOAT,
+    descriptions VARCHAR(256),
+    created_datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_datetime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (createBy) REFERENCES user_table(user_id)
+);
+
+-- test data 3: Test Groups
+INSERT INTO group_table (createBy, group_id, groupName, totalExpenses, descriptions) VALUES
+(1, 1, 'Group 1', 0, 'No description');
+
+-- table 4: group_expense
+CREATE TABLE group_expense (
+	expenseId INT PRIMARY KEY AUTO_INCREMENT,
+	group_id INT,
+	createdBy INT,
+	expenseName VARCHAR(256),
+    amount FLOAT,
+    currency ENUM('SGD','USD'),
+    owedBy INT,
+    descriptions VARCHAR(256),
+    category VARCHAR(256),
+    created_datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_datetime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (group_id) REFERENCES group_table(group_id),
+    FOREIGN KEY (createdBy) REFERENCES user_table(user_id),
+    FOREIGN KEY (owedBy) REFERENCES user_table(user_id)
+);
+
+-- test data 3: Test Group Expenses
+INSERT INTO group_expense (expenseId, group_id, createdBy, expenseName, amount, currency, owedBy, descriptions, category) VALUES
+(1, 1, 1, 'Test', 100.00, 'SGD', 2, 'No Description', 'Misc');
