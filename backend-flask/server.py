@@ -69,6 +69,15 @@ def get_db_connection():
         return None
 
 # ==================== Routes ====================
+@app.route('/api/users', methods=['GET'])
+def get_users():
+    cnx = get_db_connection()
+    cur = cnx.cursor()
+    cur.execute("SELECT * FROM user_table;")
+    row = cur.fetchall()
+    print("Current date is: {0}".format(row[0]))
+    cnx.close()
+    return jsonify({'results': row})
 
 # Health check
 @app.route('/api/health', methods=['GET'])
