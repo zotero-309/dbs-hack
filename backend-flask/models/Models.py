@@ -1,4 +1,4 @@
-from app import db
+from server import db
 
 class User(db.Model):
     userid = db.Column(db.Integer, primary_key=True)
