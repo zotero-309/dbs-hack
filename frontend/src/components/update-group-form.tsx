@@ -99,7 +99,6 @@ export function UpdateGroupForm() {
           <TableHeader>
             <TableRow>
               <TableHead className="w-[100px]">Member Email</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
