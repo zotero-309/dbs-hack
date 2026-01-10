@@ -6,13 +6,12 @@ from models.Models import GroupExpense
 
 app = Flask(__name__)
 
-# IMPORTANT: use SQLALCHEMY_DATABASE_URI (not _URL)
 app.config["SQLALCHEMY_DATABASE_URI"] = "YOUR_DB_URL_HERE"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
 
-# ---------- CREATE ----------
+#CREATE 
 @app.post("/api/expense")
 def create_expense():
     data = request.get_json() or {}
@@ -43,7 +42,7 @@ def create_expense():
         }
     ), 201
 
-# ---------- READ (by group) ----------
+# READ (by group) 
 @app.get("/api/expense/<string:groupid>")
 def get_expenses(groupid):
     expenses = GroupExpense.query.filter_by(groupid=groupid).all()
@@ -60,7 +59,7 @@ def get_expenses(groupid):
         ]
     ), 200
 
-# ---------- UPDATE (by expenseid) ----------
+# UPDATE (by expenseid) 
 @app.put("/api/expense/<string:expenseid>/update")
 def update_expense(expenseid):
     data = request.get_json() or {}
@@ -74,7 +73,7 @@ def update_expense(expenseid):
     db.session.commit()
     return jsonify({"message": "Expense updated"}), 200
 
-# ---------- DELETE (by expenseid) ----------
+# DELETE (by expenseid) 
 @app.delete("/api/expense/<string:expenseid>")
 def delete_expense(expenseid):
     expense = GroupExpense.query.get_or_404(expenseid)
