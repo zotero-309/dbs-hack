@@ -1,11 +1,9 @@
 import DashboardTable from "@/components/dashboard-table"
 
-
-
 export function DashboardPage() {
     const data = [
-    { group: "Group A", members: ["Alan", "Ben"], totalExpense: "$500" },
-    { group: "Group B", members: ["Chris", "Dan", "Eran"], totalExpense: "$300" },
+    { group: "Group A", members: ["Alan", "Ben"], totalExpense: 500 },
+    { group: "Group B", members: ["Chris", "Dan", "Eran"], totalExpense: 300 },
 ]
     return (
         <div className="flex flex-1 flex-col">
