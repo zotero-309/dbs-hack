@@ -10,6 +10,7 @@ import { ExpensePage } from '@/pages/ExpensePage'
 import { UpdateExpensePage } from '@/pages/UpdateExpensePage'
 import { CreateExpensePage } from '@/pages/CreateExpensePage'
 import { CreateGroupPage } from '@/pages/CreateGroupPage'
+import { UpdateGroupPage } from '@/pages/UpdateGroupPage'
 
 /**
  * App Routes Configuration
@@ -36,6 +37,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <CreateGroupPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/groups/update"
+        element={
+          <ProtectedRoute>
+            <UpdateGroupPage />
           </ProtectedRoute>
         }
       />

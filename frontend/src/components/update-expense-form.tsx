@@ -54,16 +54,16 @@ export function UpdateExpenseForm({ expenseId }) {
 
   const members = [
     {
-      memberId: "1@mail.com",
-      amount: 1,
+      memberId: "amy@mail.com",
+      amount: 25,
     },
     {
-      memberId: "2@mail.com",
+      memberId: "ben@mail.com",
       amount: 10,
     },
     {
-      memberId: "3@mail.com",
-      amount: 5,
+      memberId: "chris@mail.com",
+      amount: 15,
     },
   ];
 
@@ -77,7 +77,7 @@ export function UpdateExpenseForm({ expenseId }) {
             <FormItem>
               <FormLabel>Expense Name</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>This is your expense name.</FormDescription>
               <FormMessage />
@@ -91,7 +91,7 @@ export function UpdateExpenseForm({ expenseId }) {
             <FormItem>
               <FormLabel>Expense Amount</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>This is your expense amount.</FormDescription>
               <FormMessage />
@@ -105,7 +105,7 @@ export function UpdateExpenseForm({ expenseId }) {
             <FormItem>
               <FormLabel>Expense Description</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>
                 This is your expense description.
@@ -135,7 +135,7 @@ export function UpdateExpenseForm({ expenseId }) {
         </Table>
         <div className="flex justify-around">
           <Button type="submit">Save Changes</Button>
-          <Button type="submit" variant="destructive">Delete Changes</Button>
+          <Button type="submit" variant="destructive">Delete Expense</Button>
         </div>
       </form>
     </Form>
