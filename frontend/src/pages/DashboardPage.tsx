@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PlusIcon } from "lucide-react";
 
 export function DashboardPage() {
-    const data = [
+  const data = [
     { group: "Group A", members: ["Alan", "Ben"], totalExpense: 500 },
     { group: "Group B", members: ["Chris", "Dan", "Eran"], totalExpense: 300 },
     ]
@@ -19,10 +19,10 @@ export function DashboardPage() {
                 </Button>
             </div>
 
-            <div className="p-2">
-            <DashboardTable data={data} />
-            </div>
+        <div className="p-2">
+          <DashboardTable data={data} />
         </div>
-        </>
-    );
+      </div>
+    </>
+  );
 }
