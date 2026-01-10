@@ -12,6 +12,7 @@ import {
   IconHelp,
   IconInnerShadowTop,
   IconListDetails,
+  IconMoneybag,
   IconReport,
   IconSearch,
   IconSettings,
@@ -48,7 +49,7 @@ const data = {
     {
       title: "Expenses",
       url: "/expenses",
-      icon: IconUsers,
+      icon: IconMoneybag,
     },
   ]
 }
