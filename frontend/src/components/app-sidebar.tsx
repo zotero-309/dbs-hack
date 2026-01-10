@@ -42,11 +42,6 @@ const data = {
       icon: IconChartBar,
     },
     {
-      title: "Groups",
-      url: "/groups",
-      icon: IconUsers,
-    },
-    {
       title: "Expenses",
       url: "/expenses",
       icon: IconMoneybag,
