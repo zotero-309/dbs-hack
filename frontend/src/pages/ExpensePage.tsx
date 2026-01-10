@@ -1,4 +1,6 @@
 import ExpensesTable from "@/components/expenses-table";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export function ExpensePage() {
   const navigate = useNavigate();
