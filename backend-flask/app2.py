@@ -6,7 +6,7 @@ from models.Models import GroupExpense
 
 app = Flask(__name__)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "YOUR_DB_URL_HERE"
+app.config["SQLALCHEMY_DATABASE_URI"] = ""
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
