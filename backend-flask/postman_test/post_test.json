@@ -1,0 +1,27 @@
+
+POST http://localhost:5000/api/expense
+
+Create Sample
+{
+  "groupId": "1",
+  "createdBy": "2",
+  "expenseName": "Dinner",
+  "amount": 120,
+  "memberIds": [
+    "3",
+    "4",
+    "5"
+  ]
+}
+
+Create Response
+
+{
+  "expenseId": "123123",
+  "receiver": "2",
+  "individualExpense": {
+    "3": 40.0,
+    "4": 40.0,
+    "5": 40.0
+  }
+}
