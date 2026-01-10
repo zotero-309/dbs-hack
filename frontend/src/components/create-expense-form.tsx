@@ -48,7 +48,7 @@ export function CreateExpenseForm() {
             <FormItem>
               <FormLabel>Expense Name</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>
                 This is your expense name.
@@ -64,7 +64,7 @@ export function CreateExpenseForm() {
             <FormItem>
               <FormLabel>Expense Amount</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>
                 This is your expense amount.
@@ -80,7 +80,7 @@ export function CreateExpenseForm() {
             <FormItem>
               <FormLabel>Expense Description</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>
                 This is your expense description.
