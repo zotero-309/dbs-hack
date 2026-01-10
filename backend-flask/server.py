@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
 from supabase import create_client, Client
+import mysql.connector
 
 from authentication.authentication import signup, signin, signout, get_current_user
 
@@ -19,15 +20,30 @@ CORS_ORIGIN = os.getenv('CORS_ORIGIN', 'http://localhost:5173')
 CORS(app, origins=[CORS_ORIGIN], supports_credentials=True)
 
 # ==================== Supabase Setup ====================
-supabase_url = os.getenv('VITE_SUPABASE_URL')
-supabase_anon_key = os.getenv('VITE_SUPABASE_ANON_KEY')
+#supabase_url = os.getenv('VITE_SUPABASE_URL')
+#supabase_anon_key = os.getenv('VITE_SUPABASE_ANON_KEY')
+#if not supabase_url or not supabase_anon_key:
+#    print('Missing Supabase environment variables')
+#    sys.exit(1)
+#supabase: Client = create_client(supabase_url, supabase_anon_key)
+#app.config['supabase'] = supabase
+def get_db_connection():
+    cnx = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="root",
+            database="dbs_db"
+        )    
+    return cnx
 
-if not supabase_url or not supabase_anon_key:
-    print('Missing Supabase environment variables')
-    sys.exit(1)
+cnx = get_db_connection()
 
-supabase: Client = create_client(supabase_url, supabase_anon_key)
-app.config['supabase'] = supabase
+
+cur = cnx.cursor()
+cur.execute("SELECT * FROM user_table")
+row = cur.fetchone()
+print("Current date is: {0}".format(row[0]))
+cnx.close()
 
 # ==================== Routes ====================
 
