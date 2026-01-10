@@ -28,7 +28,7 @@ import axios from 'axios'
 
 
 // export const signup = async (email, password, fullName, role) => {
-//     const response = await exApi.post('/api/auth/signup', {
+//     const response = await axios.post('/api/auth/signup', {
 //         email,
 //         password,
 //         full_name: fullName,
@@ -57,10 +57,10 @@ import axios from 'axios'
 //     return response.data
 // }
 
-// export const healthCheck = async () => {
-//     const response = await exApi.get('/api/health')
-//     return response.data
-// }
+export const healthCheck = async () => {
+    const response = await axios.get('/api/groups')
+    return response.data
+}
 
 // // ============================================================================
 // // Notes:
