@@ -3,7 +3,6 @@ import sys
 from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
-from supabase import create_client, Client
 
 from authentication.authentication import signup, signin, signout, get_current_user
 
