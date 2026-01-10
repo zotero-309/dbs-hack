@@ -33,12 +33,13 @@ def get_db_connection():
             user="root",
             password="root",
             database="dbs_db"
-        )
-    
-    # Get a cursor
-    cur = cnx.cursor()
-    return cur
+        )    
+    return cnx
 
+cnx = get_db_connection()
+
+
+cur = cnx.cursor()
 cur.execute("SELECT * FROM user_table")
 row = cur.fetchone()
 print("Current date is: {0}".format(row[0]))
