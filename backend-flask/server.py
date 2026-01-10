@@ -69,6 +69,17 @@ def get_db_connection():
         return None
 
 # ==================== Routes ====================
+@app.route('/api/groups', methods=['GET'])
+def get_groups():
+    cnx = get_db_connection()
+    cur = cnx.cursor()
+    cur.execute("SELECT * FROM group_table;")
+    row = cur.fetchall()
+    print("Groups are: {0}".format(row))
+    cnx.close()
+    return jsonify({'results': row})
+
+
 @app.route('/api/users', methods=['GET'])
 def get_users():
     cnx = get_db_connection()
