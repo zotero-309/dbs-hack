@@ -133,7 +133,10 @@ export function UpdateExpenseForm({ expenseId }) {
             ))}
           </TableBody>
         </Table>
-        <Button type="submit">Save Changes</Button>
+        <div className="flex justify-around">
+          <Button type="submit">Save Changes</Button>
+          <Button type="submit" variant="destructive">Delete Changes</Button>
+        </div>
       </form>
     </Form>
   );
