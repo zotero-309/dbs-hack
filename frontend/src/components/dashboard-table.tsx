@@ -1,24 +1,33 @@
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-
-function dashboardtable({data}:any) {
+function DashboardTable({data}:any) {
     return (
-        <div className="App">
-            <table>
-                <tr>
-                    <th>Group</th>
-                    <th>Balance</th>
-                </tr>
-                {data.map((val, key) => {
-                    return (
-                        <tr key={key}>
-                            <td>{val.group}</td>
-                            <td>{val.totalExpense}</td>
-                        </tr>
-                    )
-                })}
-            </table>
-        </div>
+        <Table>
+            <TableCaption>All current groups</TableCaption>
+            <TableHeader>
+            <TableRow>
+                <TableHead className="w-[100px]">Group</TableHead>
+                <TableHead className="text-right">Balance</TableHead>
+            </TableRow>
+            </TableHeader>
+            <TableBody>
+            {data.map((d) => (
+                <TableRow>
+                    <TableCell className="w-[100px]">{d.group}</TableCell>
+                    <TableCell className="text-right">${d.totalExpense.toFixed(2)}</TableCell>
+                </TableRow>
+            ))}
+            </TableBody>
+        </Table>
     );
 }
 
-export default dashboardtable;
+export default DashboardTable;
