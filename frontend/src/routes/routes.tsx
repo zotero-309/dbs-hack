@@ -7,6 +7,7 @@ import { AnalyticsPage } from "@/pages/AnalyticsPage"
 import { ProjectsPage } from "@/pages/ProjectsPage"
 import { TeamPage } from "@/pages/TeamPage"
 import { ProtectedRoute } from "@/components/ProtectedRoute"
+import { ExpensePage } from '@/pages/ExpensePage'
 
 /**
  * App Routes Configuration
@@ -25,6 +26,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/expenses"
+        element={
+          <ProtectedRoute>
+            <ExpensePage />
           </ProtectedRoute>
         }
       />

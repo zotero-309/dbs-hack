@@ -45,6 +45,11 @@ const data = {
       url: "/groups",
       icon: IconUsers,
     },
+    {
+      title: "Expenses",
+      url: "/expenses",
+      icon: IconUsers,
+    },
   ]
 }
 
