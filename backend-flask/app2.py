@@ -1,15 +1,14 @@
 from flask import Flask, request, jsonify
-from flask_sqlalchemy import SQLAlchemy
-import uuid
 from decimal import Decimal
-from models.Models import GroupExpense
+from config import db, DATABASE_URL
+from models.Models import Group_Expense
 
 app = Flask(__name__)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = ""
+app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-db = SQLAlchemy(app)
+db.init_app(app)
 
 #CREATE 
 @app.post("/api/expense")
@@ -23,12 +22,11 @@ def create_expense():
     amount = Decimal(str(data.get("amount", 0)))
     split = round(amount / len(members), 2)
 
-    expense = GroupExpense(
-        expenseid=str(uuid.uuid4()),
+    expense = Group_Expense(
         groupid=data.get("groupId"),
-        createdby=data.get("createdBy"),
-        expensename=data.get("expenseName"),
-        amount=amount,
+        createdBy=data.get("createdBy"),
+        expenseName=data.get("expenseName"),
+        amount=float(amount),
     )
 
     db.session.add(expense)
@@ -42,41 +40,41 @@ def create_expense():
         }
     ), 201
 
-# READ (by group) 
-@app.get("/api/expense/<string:groupid>")
+# READ (by group)
+@app.get("/api/expense/<int:groupid>")
 def get_expenses(groupid):
-    expenses = GroupExpense.query.filter_by(groupid=groupid).all()
+    expenses = Group_Expense.query.filter_by(groupid=groupid).all()
     return jsonify(
         [
             {
                 "expenseid": e.expenseid,
                 "groupid": e.groupid,
-                "createdby": e.createdby,
-                "expensename": e.expensename,
+                "createdBy": e.createdBy,
+                "expenseName": e.expenseName,
                 "amount": float(e.amount) if e.amount is not None else None,
             }
             for e in expenses
         ]
     ), 200
 
-# UPDATE (by expenseid) 
-@app.put("/api/expense/<string:expenseid>/update")
+# UPDATE (by expenseid)
+@app.put("/api/expense/<int:expenseid>/update")
 def update_expense(expenseid):
     data = request.get_json() or {}
-    expense = GroupExpense.query.get_or_404(expenseid)
+    expense = Group_Expense.query.get_or_404(expenseid)
 
     if "expenseName" in data:
-        expense.expensename = data["expenseName"]
+        expense.expenseName = data["expenseName"]
     if "amount" in data:
-        expense.amount = Decimal(str(data["amount"]))
+        expense.amount = float(data["amount"])
 
     db.session.commit()
     return jsonify({"message": "Expense updated"}), 200
 
-# DELETE (by expenseid) 
-@app.delete("/api/expense/<string:expenseid>")
+# DELETE (by expenseid)
+@app.delete("/api/expense/<int:expenseid>")
 def delete_expense(expenseid):
-    expense = GroupExpense.query.get_or_404(expenseid)
+    expense = Group_Expense.query.get_or_404(expenseid)
     db.session.delete(expense)
     db.session.commit()
     return jsonify({"message": "Expense deleted"}), 200
