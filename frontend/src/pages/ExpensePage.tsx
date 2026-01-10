@@ -1,19 +1,6 @@
 import ExpensesTable from "@/components/expenses-table";
-import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 export function ExpensePage() {
-  const navigate = useNavigate();
-
-  const [selectedExpense, setSelectedExpense] = useState(null);
-
-  const handleRedirect = () => {
-    if (selectedExpense != null) {
-      navigate("/expenses/update", {
-        state: { expenseId: selectedExpense.expenseId },
-      });
-    }
-  };
 
   // get all expenses by groupId
   const group = {
