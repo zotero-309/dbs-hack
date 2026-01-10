@@ -147,8 +147,8 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const [user, setUser] = useState({
-    name: "Guest User (customer)",
-    email: "guest@dbs.com",
+    name: "Loading...",
+    email: "",
     avatar: "",
   })
 
@@ -157,18 +157,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       const token = localStorage.getItem("auth_token")
       if (token) {
         try {
-          const { user: authUser } = await getCurrentUser(token)
+          const { user: authUser, profile } = await getCurrentUser(token)
           setUser({
-            name: `${authUser.full_name} (${authUser.role})`,
+            name: `${profile.full_name} (${profile.role})`,
             email: authUser.email || "",
             avatar: "",
           })
         } catch (error) {
           console.error("Failed to fetch user:", error)
-          // Keep mock profile if fetch fails
         }
       }
-      // If no token, keep the mock profile (already set as default)
     }
     fetchUser()
   }, [])
