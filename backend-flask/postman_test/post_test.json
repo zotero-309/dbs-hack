@@ -1,27 +1,40 @@
-
-POST http://localhost:5000/api/expense
-
-Create Sample
 {
-  "groupId": "1",
-  "createdBy": "2",
-  "expenseName": "Dinner",
-  "amount": 120,
-  "memberIds": [
-    "3",
-    "4",
-    "5"
+  "info": {
+    "name": "Group Expense API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupId\": \"group-123\",\n  \"createdBy\": \"user-1\",\n  \"expenseName\": \"Dinner\",\n  \"amount\": 120.50,\n  \"memberIds\": [\"user-1\", \"user-2\", \"user-3\"]\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/expense",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "expense"
+          ]
+        }
+      },
+      "response": []
+    }
   ]
-}
-
-Create Response
-
-{
-  "expenseId": "123123",
-  "receiver": "2",
-  "individualExpense": {
-    "3": 40.0,
-    "4": 40.0,
-    "5": 40.0
-  }
 }

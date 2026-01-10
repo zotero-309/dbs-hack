@@ -2,11 +2,14 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { DashboardPage } from "@/pages/DashboardPage"
 import { LoginPage } from "@/pages/LoginPage"
 import { SignupPage } from "@/pages/SignupPage"
-import { LifecyclePage } from "@/pages/LifecyclePage"
 import { AnalyticsPage } from "@/pages/AnalyticsPage"
 import { ProjectsPage } from "@/pages/ProjectsPage"
 import { TeamPage } from "@/pages/TeamPage"
 import { ProtectedRoute } from "@/components/ProtectedRoute"
+import { ExpensePage } from '@/pages/ExpensePage'
+import { UpdateExpensePage } from '@/pages/UpdateExpensePage'
+import { CreateExpensePage } from '@/pages/CreateExpensePage'
+import { CreateGroupPage } from '@/pages/CreateGroupPage'
 
 /**
  * App Routes Configuration
@@ -29,10 +32,34 @@ export function AppRoutes() {
         }
       />
       <Route
-        path="/lifecycle"
+        path="/groups/create"
         element={
           <ProtectedRoute>
-            <LifecyclePage />
+            <CreateGroupPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/expenses"
+        element={
+          <ProtectedRoute>
+            <ExpensePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/expenses/create"
+        element={
+          <ProtectedRoute>
+            <CreateExpensePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/expenses/update"
+        element={
+          <ProtectedRoute>
+            <UpdateExpensePage />
           </ProtectedRoute>
         }
       />

@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 import uuid
 from decimal import Decimal
-from models.Models import GroupExpense, Group
+from models import GroupExpense
 
 app = Flask(__name__)
 
@@ -46,11 +46,14 @@ def create_group():
 
 
 @app.post("/api/expense")
+
+
 def create_expense():
     data = request.json
 
     members = data["memberIds"]
     amount = Decimal(str(data["amount"]))
+                    
 
     split = round(amount / len(members), 2)
 
@@ -74,25 +77,7 @@ def create_expense():
         }
     }), 201
 
-def create_app():
-    app = Flask(__name__)
-    CORS(app)
 
-    DB_USER = "root"
-    DB_PASS = "abc"
-    DB_HOST = "localhost"
-    DB_NAME = "dbs_db"
-    
-    app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}/{DB_NAME}'
-    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-    db.init_app(app)
-
-    with app.app_context():
-        db.create_all()
-    app.register_blueprint(group_bp, url_prefix='/')
-
-    return app
 
 if __name__ == "__main__":
     app = create_app()
