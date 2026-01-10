@@ -89,7 +89,7 @@ export function CreateExpenseForm() {
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+        <Button type="submit">Create Expense</Button>
       </form>
     </Form>
   )

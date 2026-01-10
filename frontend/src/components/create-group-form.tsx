@@ -71,7 +71,7 @@ export function CreateGroupForm() {
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+        <Button type="submit">Create Group</Button>
       </form>
     </Form>
   )
