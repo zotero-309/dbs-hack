@@ -8,7 +8,7 @@ import { useState } from "react"
 import { signup, signin } from "@/api"
 
 // Available user roles
-const ROLES = ["customer", "teller", "manager", "admin"]
+const ROLES = ["user"]
 
 /**
  * SignupForm Component
@@ -19,7 +19,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     const navigate = useNavigate()
     const [error, setError] = useState("")          // Error message display
     const [loading, setLoading] = useState(false)   // Loading state during request
-    const [role, setRole] = useState("admin")       // Selected role (default: admin)
+    const [role, setRole] = useState("user")       // Selected role (default: user)
 
     /**
      * Handle form submission
