@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
 import uuid
 from decimal import Decimal
-from models import GroupExpense
+from models.Models import GroupExpense
 
 app = Flask(__name__)
 
@@ -80,5 +80,5 @@ def create_expense():
 
 
 if __name__ == "__main__":
-    app = create_app()
+    app = create_group()
     app.run(port=3001, debug=True)
