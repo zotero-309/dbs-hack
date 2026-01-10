@@ -1,8 +1,14 @@
 import ExpensesTable from "@/components/expenses-table";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export function ExpensePage() {
+  const navigate = useNavigate();
+
+  const handleRedirect = () => {
+      navigate("/expenses/create");
+  };
 
   // get all expenses by groupId
   const group = {
@@ -47,7 +53,7 @@ export function ExpensePage() {
       <div className="p-5">
         <div className="flex w-full justify-between">
             <div className="mb-2">Group: {group.groupName}</div>
-            <Button className="cursor-pointer" variant="outline" size="icon" aria-label="Create New Group">
+            <Button onClick={() => handleRedirect()} className="cursor-pointer" variant="outline" size="icon" aria-label="Create New Group">
                 <PlusIcon /> 
             </Button>
         </div>
