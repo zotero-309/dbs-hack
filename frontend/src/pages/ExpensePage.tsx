@@ -1,4 +1,6 @@
 import ExpensesTable from "@/components/expenses-table";
+import { Button } from "@/components/ui/button";
+import { PlusIcon } from "lucide-react";
 
 export function ExpensePage() {
 
@@ -43,7 +45,12 @@ export function ExpensePage() {
   return (
     <>
       <div className="p-5">
-        <div className="mb-2">Group: {group.groupName}</div>
+        <div className="flex w-full justify-between">
+            <div className="mb-2">Group: {group.groupName}</div>
+            <Button className="cursor-pointer" variant="outline" size="icon" aria-label="Create New Group">
+                <PlusIcon /> 
+            </Button>
+        </div>
 
         <div className="p-2">
           <ExpensesTable group={group} expenses={expenses} />
