@@ -7,7 +7,7 @@ const { signup, signin, signout, getCurrentUser } = require('./authentication/au
 
 // ==================== Configuration ====================
 const app = express()
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT || 3002
 
 // ==================== Middleware ====================
 app.use(cors({

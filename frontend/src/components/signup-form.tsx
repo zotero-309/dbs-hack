@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Link, useNavigate } from "react-router-dom"
 import { useState } from "react"
-import { signup, signin } from "@/api"
+import { signup, signin } from "@/apiex"
 
 // Available user roles
 const ROLES = ["user"]

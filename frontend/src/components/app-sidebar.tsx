@@ -31,7 +31,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { getCurrentUser } from "@/api"
+import { getCurrentUser } from "@/apiex"
 
 const data = {
   navMain: [

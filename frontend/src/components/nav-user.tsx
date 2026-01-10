@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/sidebar"
 
 import { useNavigate } from "react-router-dom"
-import { signout } from "@/api"
+import { signout } from "@/apiex"
 import { toast } from "sonner"
 
 export function NavUser({
