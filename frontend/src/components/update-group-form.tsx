@@ -69,7 +69,7 @@ export function UpdateGroupForm() {
             <FormItem>
               <FormLabel>Group Name</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>
                 This is your group name. Note that duplicate names are not allowed.
@@ -85,7 +85,7 @@ export function UpdateGroupForm() {
             <FormItem>
               <FormLabel>Group Description</FormLabel>
               <FormControl>
-                <Input placeholder="shadcn" {...field} />
+                <Input placeholder="" {...field} />
               </FormControl>
               <FormDescription>
                 This is your group description.
