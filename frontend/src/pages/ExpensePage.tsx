@@ -1,13 +1,25 @@
 import ExpensesTable from "@/components/expenses-table";
 
 export function ExpensePage() {
+  const navigate = useNavigate();
+
+  const [selectedExpense, setSelectedExpense] = useState(null);
+
+  const handleRedirect = () => {
+    if (selectedExpense != null) {
+      navigate("/expenses/update", {
+        state: { expenseId: selectedExpense.expenseId },
+      });
+    }
+  };
+
   // get all expenses by groupId
   const group = {
     groupId: 1,
     groupName: "DBS TechTrek",
     createdBy: "Bob",
     totalExpense: 3,
-    description: "yay!"
+    description: "yay!",
   };
   const expenses = [
     {
