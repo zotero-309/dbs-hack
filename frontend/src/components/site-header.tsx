@@ -68,7 +68,7 @@ export function SiteHeader() {
         )}
         {/* Show app name on auth pages */}
         {isAuthPage && (
-          <span className="text-lg font-semibold">DBS Banking</span>
+          <span className="text-lg font-semibold">Expense Tracker</span>
         )}
         <div className="ml-auto flex items-center gap-2">
           <Button variant="ghost" asChild size="sm" className="hidden sm:flex">
